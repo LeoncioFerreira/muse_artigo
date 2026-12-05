@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Muse — 1 bilhão de tokens | Muse Code</title>
+<meta name="description" content="Guia direto do Muse, o agente de IA da Meta: como resgatar o código, o prazo real de 48h e o que isso muda para quem programa.">
+<meta property="og:title" content="Código Muse — 1 bilhão de tokens">
+<meta property="og:description" content="O código não entra no cadastro. Vai nas Configurações, em até 48h. Guia completo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111'/><text y='68' x='50' font-size='52' font-family='monospace' font-weight='bold' fill='%23ff8a00' text-anchor='middle'>M</text></svg>">
+<style>
+  :root{
+    --bg:#08090d; --bg2:#0d0f16; --card:#12151f; --line:#1e2230;
+    --fg:#eef0f5; --muted:#98a2b6; --accent:#ff8a00; --accent2:#ffb340;
+    --violet:#7c4dff; --blue:#00b0ff;
+    --r:18px; --max:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 1.25rem 0;
+    overflow-x:hidden;
+  }
+  /* brilho de fundo */
+  body::before{
+    content:""; position:fixed; inset:-20% -10% auto -10%; height:70vh; z-index:-1;
+    background:
+      radial-gradient(45% 55% at 20% 10%, rgba(124,77,255,.30), transparent 70%),
+      radial-gradient(40% 50% at 85% 0%, rgba(255,138,0,.22), transparent 70%),
+      radial-gradient(35% 45% at 60% 25%, rgba(0,176,255,.12), transparent 70%);
+    filter:blur(10px);
+  }
+  main{max-width:var(--max); margin:0 auto}
+
+  /* cabeçalho da marca */
+  header{
+    display:flex; align-items:center; gap:.75rem;
+    padding:1.6rem 0 2.4rem;
+  }
+  .logo{
+    width:42px; height:42px; border-radius:13px; flex:0 0 42px;
+    background:linear-gradient(140deg,var(--accent),#ff5f00);
+    display:grid; place-items:center; font-family:ui-monospace,monospace;
+    font-weight:800; font-size:1.35rem; color:#150c00;
+    box-shadow:0 6px 24px rgba(255,138,0,.35);
+  }
+  .brand{font-weight:700; letter-spacing:-.01em}
+  .brand small{display:block; color:var(--muted); font-weight:500; font-size:.78rem; letter-spacing:.02em}
+
+  h1{
+    font-size:clamp(1.9rem,5.2vw,2.8rem); line-height:1.14; letter-spacing:-.03em;
+    margin-bottom:1.1rem;
+  }
+  h1 em{font-style:normal; color:var(--accent)}
+  .lead{color:var(--muted); font-size:1.08rem; margin-bottom:2.4rem}
+
+  h2{
+    font-size:1.32rem; letter-spacing:-.02em; margin:2.8rem 0 .9rem;
+    display:flex; align-items:center; gap:.6rem;
+  }
+  h2::before{
+    content:""; width:4px; height:1.2em; border-radius:4px;
+    background:linear-gradient(180deg,var(--accent),var(--violet)); flex:0 0 4px;
+  }
+  p{margin:.8rem 0}
+  strong{color:#fff}
+  code{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.92em;
+    background:#1a1e2b; border:1px solid var(--line); border-radius:6px;
+    padding:.12em .42em; color:var(--accent2);
+  }
+
+  /* cartão do código */
+  .codecard{
+    position:relative; margin:2.2rem 0; padding:1.9rem 1.4rem 1.5rem;
+    border-radius:var(--r); text-align:center;
+    background:
+      linear-gradient(var(--card),var(--card)) padding-box,
+      linear-gradient(135deg,var(--accent),var(--violet) 55%,var(--blue)) border-box;
+    border:1.5px solid transparent;
+    box-shadow:0 18px 50px -18px rgba(255,138,0,.45);
+    overflow:hidden;
+  }
+  .codecard::after{
+    content:""; position:absolute; inset:auto -40% -70% -40%; height:70%;
+    background:radial-gradient(50% 100% at 50% 0%, rgba(255,138,0,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .label{
+    color:var(--muted); font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.16em; font-weight:600;
+  }
+  .code{
+    display:block; padding:.35rem 0 .15rem;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:clamp(2.1rem,9vw,3rem); font-weight:800; letter-spacing:.10em;
+    background:linear-gradient(180deg,#fff,var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    user-select:all; cursor:copy;
+  }
+  .code:active{opacity:.7}
+  .cta{
+    display:inline-flex; align-items:center; gap:.5rem; margin-top:.9rem;
+    background:linear-gradient(135deg,var(--accent),#ff6b00);
+    color:#1a0e00; text-decoration:none; font-weight:800; font-size:.98rem;
+    padding:.72rem 1.5rem; border-radius:999px;
+    box-shadow:0 10px 26px -8px rgba(255,138,0,.7); transition:transform .15s, box-shadow .15s;
+  }
+  .cta:hover{transform:translateY(-2px); box-shadow:0 16px 34px -10px rgba(255,138,0,.85)}
+  .hint{margin-top:.8rem; color:var(--muted); font-size:.8rem}
+
+  /* aviso */
+  .warn{
+    background:linear-gradient(90deg, rgba(255,138,0,.10), transparent 70%);
+    border-left:3px solid var(--accent); border-radius:0 12px 12px 0;
+    padding:.9rem 1rem; margin:1.3rem 0 0; color:#d9dee9; font-size:.97rem;
+  }
+
+  /* listas */
+  ol,ul{padding-left:1.35rem; margin:.8rem 0}
+  li{margin:.5rem 0}
+  ol.steps{counter-reset:s; list-style:none; padding:0}
+  ol.steps li{
+    counter-increment:s; position:relative; padding:.85rem .9rem .85rem 3.1rem;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin:.55rem 0;
+  }
+  ol.steps li::before{
+    content:counter(s); position:absolute; left:.85rem; top:.85rem;
+    width:1.75rem; height:1.75rem; border-radius:50%;
+    background:linear-gradient(140deg,var(--accent),#ff5f00); color:#160b00;
+    font-weight:800; font-size:.9rem; display:grid; place-items:center;
+  }
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0}
+  .chip{
+    font-size:.82rem; color:#cfd6e4; padding:.35rem .8rem; border-radius:999px;
+    background:#151926; border:1px solid var(--line);
+  }
+  .chip b{color:var(--accent)}
+
+  footer{
+    margin:3.5rem 0 3rem; padding-top:1.3rem; border-top:1px solid var(--line);
+    color:var(--muted); font-size:.84rem; display:flex; justify-content:space-between;
+    gap:1rem; flex-wrap:wrap;
+  }
+  a{color:#8ab4ff}
+  @media(max-width:520px){ body{font-size:16px} }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">M</div>
+    <div class="brand">Muse Code<small>agente de IA da Meta</small></div>
+  </header>
+
+  <h1>Por que eu resgato o código da IA da Meta <em>antes de todo mundo</em></h1>
+  <p class="lead">Não escrevo para te vender nada. Escrevo porque perdi tempo descobrindo como funciona — e sei que você vai perder também.</p>
+
+  <div class="codecard">
+    <span class="label">Código de convite</span>
+    <span class="code" id="codigo">6FQKPG</span>
+    <a class="cta" href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">Resgatar agora →</a>
+    <p class="hint">1 bilhão de tokens para você e para quem convidou</p>
+  </div>
+
+  <h2>O que é o Muse, em uma frase</h2>
+  <p>É o agente pessoal de IA da <strong>Meta</strong>, lançado no Brasil em português. Não fica só conversando: abre site, compara preço, envia e-mail, organiza agenda, reserva viagem e compra <strong>com sua aprovação</strong>. Está no app (iOS e Android) e dentro do WhatsApp.</p>
+  <div class="chips">
+    <span class="chip"><b>Magalu</b></span><span class="chip"><b>Shopee</b></span>
+    <span class="chip"><b>Rappi</b></span><span class="chip"><b>Renner</b></span>
+    <span class="chip"><b>Natura</b></span><span class="chip"><b>Localiza</b></span>
+    <span class="chip"><b>Decolar</b></span>
+  </div>
+
+  <h2>O gancho que ninguém explica direito</h2>
+  <p>O convite não é cupom de desconto. É <strong>1 bilhão de tokens</strong> — o combustível que o agente consome quando executa tarefa. Sem token, o agente para.</p>
+  <p class="warn"><strong>Atenção:</strong> o código <strong>não entra no cadastro</strong>. Cria a conta primeiro, depois vai em Configurações → Resgatar e digita. Só vale <strong>dentro de 48 horas</strong> após criar a conta. Passou disso, a tela nem aparece mais.</p>
+
+  <h2>Por que resgatar antes</h2>
+  <ol>
+    <li><strong>Testar de graça em vez de assinar.</strong> O modelo é freemium: grátis até certo limite, depois cobra mensalidade.</li>
+    <li><strong>Quem chega cedo pega a oferta cheia.</strong> Promoção de lançamento muda. Resgatar custa zero; deixar passar não tem volta.</li>
+    <li><strong>Descobrir as armadilhas antes.</strong> A Amazon bloqueou o agente e apontou falhas de segurança; há relato de reserva de Airbnb sem pedido. Quem testa cedo descobre antes de arriscar dinheiro.</li>
+  </ol>
+
+  <h2>Passo a passo</h2>
+  <ol class="steps">
+    <li>Abra <a href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">muse.ai/join</a> ou baixe o Muse na App Store / Play Store.</li>
+    <li>Crie a conta com e-mail ou telefone. <strong>O código não é pedido aqui.</strong></li>
+    <li>Vá em <strong>Configurações</strong> e procure a opção de resgatar convite.</li>
+    <li>Digite <strong>6FQKPG</strong> e confirme.</li>
+    <li>Pronto: você e quem convidou recebem os tokens.</li>
+  </ol>
+
+  <h2>Para quem programa</h2>
+  <p>O <strong>Meta Model API</strong> é compatível com OpenAI — troca o <code>base_url</code> e a chave, e o SDK continua funcionando, com 1 milhão de tokens de contexto. Tem também o <strong>Muse Gadget SDK</strong> (C, Apache-2.0, ESP32 e Raspberry Pi) e <strong>skills</strong> em Markdown, que ensinam o agente a seguir o seu processo em vez do genérico.</p>
+
+  <h2>O que eu não prometo</h2>
+  <p>Não prometo que o Muse é melhor que Claude ou GPT. Não prometo que resolve tudo. O que afirmo é verificável: <strong>custa zero testar</strong> com o meu código, e o prazo de 48h é real.</p>
+
+  <div class="codecard">
+    <span class="label">Resgatar nas Configurações, em até 48h</span>
+    <span class="code">6FQKPG</span>
+    <a class="cta" href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">muse.ai/join →</a>
+  </div>
+
+  <p>Se resgatar, me conta o que você usou para fazer. Sério — quero saber se foi e-mail, compra ou aquilo que ninguém pensou ainda.</p>
+
+  <footer>
+    <span>Escrito por Leôncio Ferreira</span>
+    <span>Atualizado em dezembro de 2026</span>
+  </footer>
+</main>
+<script>
+  // copiar o código ao tocar
+  document.querySelectorAll('.code').forEach(function(el){
+    el.title = 'Toque para copiar';
+    el.addEventListener('click', function(){
+      navigator.clipboard && navigator.clipboard.writeText(el.textContent.trim());
+      var antigo = el.textContent;
+      el.textContent = 'copiado!';
+      setTimeout(function(){ el.textContent = antigo; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>

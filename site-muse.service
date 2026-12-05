@@ -1,0 +1,13 @@
+[Unit]
+Description=Site simples do artigo Muse (html estatico na porta 8080)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/site-muse
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
