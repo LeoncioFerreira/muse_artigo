@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Muse — 1 bilhão de tokens | Muse</title>
+<meta name="description" content="Guia direto do Muse, o agente de IA da Meta: como resgatar o código, o prazo real de 48h e o que isso muda para quem programa.">
+<meta property="og:title" content="Código Muse — 1 bilhão de tokens">
+<meta property="og:description" content="O código não entra no cadastro. Vai nas Configurações, em até 48h. Guia completo.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #FCFCFC;
+    --surface: #F3F4F5;
+    --white: #FFFFFF;
+    --ink: #111112;
+    --muted: rgba(0, 4, 9, 0.59);
+    --blue: #0064D4;
+    --blue-hover: #0052B0;
+    --blue-soft: #EDF4FE;
+    --line: rgba(0, 4, 9, 0.08);
+    --line-strong: rgba(0, 4, 9, 0.14);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --max: 760px;
+    --font: optimisticAI, "optimisticAI Fallback", Optimistic, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 20px;
+    overflow-x: hidden;
+  }
+
+  main {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-bottom: 16px;
+  }
+
+  a {
+    color: var(--blue);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--blue-hover);
+  }
+
+  p {
+    margin: 14px 0;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Cabeçalho */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 28px 0 40px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .wordmark {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: clamp(1.04rem, 2.5vw, 1.18rem);
+    line-height: 1.58;
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  /* Títulos de seção */
+  h2 {
+    font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 52px 0 14px;
+  }
+
+  /* Cartão do código */
+  .codecard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 32px 20px 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+
+  .codecard .label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .code {
+    display: inline-block;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: clamp(2.1rem, 9vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: all;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .code:hover {
+    background: rgba(0, 4, 9, 0.05);
+  }
+
+  .code:active {
+    transform: scale(0.98);
+  }
+
+  .code:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  .card-actions {
+    margin-top: 18px;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .cta:hover {
+    background: var(--blue-hover);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .cta:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .hint {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  /* O que o Muse faz */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 22px 0 18px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  .feature img {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: block;
+    object-fit: contain;
+  }
+
+  .feature-text h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .feature-text p {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Aviso dos 48h */
+  .warn {
+    background: var(--blue-soft);
+    border: 1px solid rgba(0, 100, 212, 0.14);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin: 18px 0 0;
+    color: var(--ink);
+    font-size: 0.97rem;
+  }
+
+  .warn p {
+    margin: 0;
+  }
+
+  /* Por que resgatar antes */
+  ol.reasons {
+    list-style: none;
+    counter-reset: reasons;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  ol.reasons li {
+    counter-increment: reasons;
+    position: relative;
+    padding-left: 44px;
+  }
+
+  ol.reasons li::before {
+    content: counter(reasons);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Passo a passo */
+  ol.steps {
+    list-style: none;
+    counter-reset: steps;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  ol.steps li {
+    counter-increment: steps;
+    position: relative;
+    padding: 16px 18px 16px 56px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  ol.steps li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Para quem programa */
+  .devblock {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-top: 14px;
+  }
+
+  .devblock p {
+    margin: 0;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 7px;
+    color: var(--ink);
+  }
+
+  .closing {
+    color: var(--muted);
+    margin-top: 24px;
+  }
+
+  /* Rodapé */
+  footer {
+    margin: 56px 0 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 560px) {
+    body {
+      padding: 0 28px;
+    }
+
+    header {
+      padding: 36px 0 52px;
+    }
+
+    .codecard {
+      padding: 38px 32px 32px;
+    }
+
+    .features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  .wow {
+    background: linear-gradient(180deg, #EDF4FE, #F7FAFF);
+    border: 1px solid #D6E6FB; border-radius: 24px;
+    padding: 1.6rem 1.4rem; box-shadow: 0 12px 30px -22px rgba(0,100,212,.5);
+  }
+  .wow-lead { font-size: 1.12rem; margin: 0 0 1rem; color: #111112; }
+  .wow-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .wow-list li {
+    position: relative; padding: .5rem 0 .5rem 1.9rem; color: #27303f;
+  }
+  .wow-list li::before {
+    content: ""; position: absolute; left: .35rem; top: 1.05rem;
+    width: .55rem; height: .55rem; border-radius: 50%;
+    background: #0064D4; box-shadow: 0 0 0 4px rgba(0,100,212,.14);
+  }
+  .wow-foot { margin: 0; color: rgba(0,4,9,.62); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <span class="wordmark">Muse</span>
+    </div>
+    <span class="badge">Código de convite</span>
+  </header>
+
+  <section class="hero">
+    <h1>Por que eu resgato o código da IA da Meta <em>antes de todo mundo</em></h1>
+    <p class="lead">Não escrevo para te vender nada. Escrevo porque perdi tempo descobrindo como funciona — e sei que você vai perder também.</p>
+  </section>
+
+  <section class="codecard" aria-label="Código de convite">
+    <span class="label">Código de convite</span>
+    <button type="button" class="code" title="Clique para copiar">6FQKPG</button>
+    <div class="card-actions">
+      <a class="cta" href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">Resgatar agora</a>
+    </div>
+    <p class="hint">1 bilhão de tokens para você e para quem convidou</p>
+  </section>
+
+  <section>
+    <h2>O que o Muse faz</h2>
+    <p>É o agente pessoal de IA da <strong>Meta</strong>, lançado no Brasil em português. Não fica só conversando: abre site, compara preço, envia e-mail, organiza agenda, reserva viagem e compra <strong>com sua aprovação</strong>. Está no app (iOS e Android) e dentro do WhatsApp.</p>
+
+    <div class="features">
+      <div class="feature">
+        <img src="assets/icon-envelope.webp" alt="" width="48" height="48">
+        <div class="feature-text">
+          <h3>E-mail</h3>
+          <p>Envia e-mail por você.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="assets/icon-airplane.webp" alt="" width="48" height="48">
+        <div class="feature-text">
+          <h3>Viagem</h3>
+          <p>Reserva viagem pelo agente.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="assets/icon-cart.webp" alt="" width="48" height="48">
+        <div class="feature-text">
+          <h3>Compra</h3>
+          <p>Compra com sua aprovação.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="assets/icon-piggybank.webp" alt="" width="48" height="48">
+        <div class="feature-text">
+          <h3>Economia</h3>
+          <p>Abre site e compara preço.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="assets/icon-calendar.webp" alt="" width="48" height="48">
+        <div class="feature-text">
+          <h3>Agenda</h3>
+          <p>Organiza sua agenda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips" aria-label="Lojas e serviços citados">
+      <span class="chip">Magalu</span>
+      <span class="chip">Shopee</span>
+      <span class="chip">Rappi</span>
+      <span class="chip">Renner</span>
+      <span class="chip">Natura</span>
+      <span class="chip">Localiza</span>
+      <span class="chip">Decolar</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>O gancho que ninguém explica direito</h2>
+    <p>O convite não é cupom de desconto. É <strong>1 bilhão de tokens</strong> — o combustível que o agente consome quando executa tarefa. Sem token, o agente para.</p>
+    <div class="warn" role="note">
+      <p><strong>Atenção:</strong> o código <strong>não entra no cadastro</strong>. Cria a conta primeiro, depois vai em Configurações → Resgatar e digita. Só vale <strong>dentro de 48 horas</strong> após criar a conta. Passou disso, a tela nem aparece mais.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por que resgatar antes</h2>
+    <ol class="reasons">
+      <li><strong>Testar de graça em vez de assinar.</strong> O modelo é freemium: grátis até certo limite, depois cobra mensalidade.</li>
+      <li><strong>Quem chega cedo pega a oferta cheia.</strong> Promoção de lançamento muda. Resgatar custa zero; deixar passar não tem volta.</li>
+      <li><strong>Descobrir as armadilhas antes.</strong> A Amazon bloqueou o agente e apontou falhas de segurança; há relato de reserva de Airbnb sem pedido. Quem testa cedo descobre antes de arriscar dinheiro.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Passo a passo</h2>
+    <ol class="steps">
+      <li>Abra <a href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">muse.ai/join</a> ou baixe o Muse na App Store / Play Store.</li>
+      <li>Crie a conta com e-mail ou telefone. <strong>O código não é pedido aqui.</strong></li>
+      <li>Vá em <strong>Configurações</strong> e procure a opção de resgatar convite.</li>
+      <li>Digite <strong>6FQKPG</strong> e confirme.</li>
+      <li>Pronto: você e quem convidou recebem os tokens.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Para quem programa</h2>
+    <div class="devblock">
+      <p>O <strong>Meta Model API</strong> é compatível com OpenAI — troca o <code>base_url</code> e a chave, e o SDK continua funcionando, com 1 milhão de tokens de contexto. Tem também o <strong>Muse Gadget SDK</strong> (C, Apache-2.0, ESP32 e Raspberry Pi) e <strong>skills</strong> em Markdown, que ensinam o agente a seguir o seu processo em vez do genérico.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que me encantou de verdade</h2>
+    <div class="wow">
+      <p class="wow-lead">Não foi comprar nem reservar. Foi ele <strong>vigiar a minha vida</strong> e falar comigo no lugar onde eu já estou.</p>
+      <ul class="wow-list">
+        <li><strong>Lê o Google Calendar e o e-mail</strong> e cruza as duas coisas.</li>
+        <li><strong>Me avisa no WhatsApp</strong>, na integração oficial, sem eu abrir app nenhum.</li>
+        <li>Reunião às 14h e voo às 15h30? Ele fala <strong>antes</strong> de eu descobrir na porta.</li>
+        <li>Compromisso em 2h com e-mail importante perdido entre 40 não lidos? Ele junta os dois.</li>
+        <li>Resumo de manhã e de noite: quantos compromissos, qual é o primeiro, o que precisa de decisão.</li>
+      </ul>
+      <p class="wow-foot">É o tipo de automação que funciona sem você confiar o cartão de crédito a um robô: ele <strong>vigia e avisa</strong>, você decide. Nenhuma integração mirabolante — só a coisa certa na hora certa.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que eu não prometo</h2>
+    <p>Não prometo que o Muse é melhor que Claude ou GPT. Não prometo que resolve tudo. O que afirmo é verificável: <strong>custa zero testar</strong> com o meu código, e o prazo de 48h é real.</p>
+  </section>
+
+  <section class="codecard" aria-label="Resgatar código nas Configurações">
+    <span class="label">Resgatar nas Configurações, em até 48h</span>
+    <button type="button" class="code" title="Clique para copiar">6FQKPG</button>
+    <div class="card-actions">
+      <a class="cta" href="https://muse.ai/join?lang=pt" target="_blank" rel="noopener">muse.ai/join</a>
+    </div>
+  </section>
+
+  <p class="closing">Se resgatar, me conta o que você usou para fazer. Sério — quero saber se foi e-mail, compra ou aquilo que ninguém pensou ainda.</p>
+
+  <footer>
+    <span>Escrito por Leôncio Ferreira</span>
+    <span>Atualizado em dezembro de 2026</span>
+  </footer>
+</main>
+<script>
+  document.querySelectorAll('.code').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var code = el.dataset.code || el.textContent.trim();
+      el.dataset.code = code;
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      el.textContent = 'Copiado!';
+      setTimeout(function () { el.textContent = code; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
