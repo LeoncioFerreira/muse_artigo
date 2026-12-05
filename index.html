@@ -8,7 +8,6 @@
 <meta property="og:title" content="Código Muse — 1 bilhão de tokens">
 <meta property="og:description" content="O código não entra no cadastro. Vai nas Configurações, em até 48h. Guia completo.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/muse-logo.svg" type="image/svg+xml">
 <style>
   :root {
     --bg: #FCFCFC;
@@ -458,13 +457,29 @@
       animation: none !important;
     }
   }
+
+  .wow {
+    background: linear-gradient(180deg, #EDF4FE, #F7FAFF);
+    border: 1px solid #D6E6FB; border-radius: 24px;
+    padding: 1.6rem 1.4rem; box-shadow: 0 12px 30px -22px rgba(0,100,212,.5);
+  }
+  .wow-lead { font-size: 1.12rem; margin: 0 0 1rem; color: #111112; }
+  .wow-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .wow-list li {
+    position: relative; padding: .5rem 0 .5rem 1.9rem; color: #27303f;
+  }
+  .wow-list li::before {
+    content: ""; position: absolute; left: .35rem; top: 1.05rem;
+    width: .55rem; height: .55rem; border-radius: 50%;
+    background: #0064D4; box-shadow: 0 0 0 4px rgba(0,100,212,.14);
+  }
+  .wow-foot { margin: 0; color: rgba(0,4,9,.62); font-size: .95rem; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <div class="brand">
-      <img src="assets/muse-logo.svg" alt="Muse" width="34" height="34">
       <span class="wordmark">Muse</span>
     </div>
     <span class="badge">Código de convite</span>
@@ -569,6 +584,21 @@
     <h2>Para quem programa</h2>
     <div class="devblock">
       <p>O <strong>Meta Model API</strong> é compatível com OpenAI — troca o <code>base_url</code> e a chave, e o SDK continua funcionando, com 1 milhão de tokens de contexto. Tem também o <strong>Muse Gadget SDK</strong> (C, Apache-2.0, ESP32 e Raspberry Pi) e <strong>skills</strong> em Markdown, que ensinam o agente a seguir o seu processo em vez do genérico.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que me encantou de verdade</h2>
+    <div class="wow">
+      <p class="wow-lead">Não foi comprar nem reservar. Foi ele <strong>vigiar a minha vida</strong> e falar comigo no lugar onde eu já estou.</p>
+      <ul class="wow-list">
+        <li><strong>Lê o Google Calendar e o e-mail</strong> e cruza as duas coisas.</li>
+        <li><strong>Me avisa no WhatsApp</strong>, na integração oficial, sem eu abrir app nenhum.</li>
+        <li>Reunião às 14h e voo às 15h30? Ele fala <strong>antes</strong> de eu descobrir na porta.</li>
+        <li>Compromisso em 2h com e-mail importante perdido entre 40 não lidos? Ele junta os dois.</li>
+        <li>Resumo de manhã e de noite: quantos compromissos, qual é o primeiro, o que precisa de decisão.</li>
+      </ul>
+      <p class="wow-foot">É o tipo de automação que funciona sem você confiar o cartão de crédito a um robô: ele <strong>vigia e avisa</strong>, você decide. Nenhuma integração mirabolante — só a coisa certa na hora certa.</p>
     </div>
   </section>
 
